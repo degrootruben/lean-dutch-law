@@ -1,0 +1,18 @@
+{
+  "found": 171781,
+  "found_named": 167068,
+  "resolved": 15491,
+  "ok": 13849,
+  "unresolved": 156290,
+  "found_bare": 4713,
+  "ok_repealed_target": 314,
+  "skipped_heading_like": 4955,
+  "faults": 1328,
+  "faults_named": 401,
+  "faults_bare": 927,
+  "skipped_citation_only_cell": 12647,
+  "unresolved_bare_scheme_differs": 200,
+  "hosts_scanned": 22377,
+  "note": "Executable heuristic, not kernel-checked; never merged into the tagged totals. 'faults' are unverified candidates: see results/textual-precision.json.",
+  "precision": "3/40 to 6/40 (8% to 15%)"
+}

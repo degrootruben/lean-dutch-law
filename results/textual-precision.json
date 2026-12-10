@@ -1,0 +1,9 @@
+{
+  "sample_size": 40,
+  "seed": 99,
+  "true_positive": 3,
+  "uncertain": 3,
+  "false_positive": 34,
+  "precision_range": "3/40 to 6/40 (8% to 15%)",
+  "conclusion": "Textual hits are unverified candidates, not faults. A first sample (seed 2026, before the last round of fixes) had 0/40."
+}

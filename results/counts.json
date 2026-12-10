@@ -1,0 +1,109 @@
+{
+  "date": "2026-12-09",
+  "source": "KOOP Basiswettenbestand via SRU (zoekservice.overheid.nl) + repository.officiele-overheidspublicaties.nl",
+  "regelingen_in_force_sru": 22378,
+  "regelingen_in_force_by_prefix": {
+    "BWBR": 18774,
+    "BWBV": 3602,
+    "BWBW": 2
+  },
+  "regelingen_checked": 22377,
+  "regelingen_checked_by_type": {
+    "ministeriele-regeling": 7973,
+    "verdrag": 3602,
+    "wet": 2538,
+    "zbo": 2099,
+    "AMvB": 1792,
+    "ministeriele-regeling-archiefselectielijst": 1117,
+    "beleidsregel": 1095,
+    "KB": 540,
+    "pbo": 447,
+    "circulaire": 333,
+    "ministeriele-regeling-BES": 264,
+    "AMvB-BES": 184,
+    "wet-BES": 160,
+    "rijkswet": 110,
+    "rijksKB": 69,
+    "reglement": 34,
+    "beleidsregel-BES": 16,
+    "circulaire-BES": 2,
+    "rijksAMvB": 2
+  },
+  "regelingen_data_only": 0,
+  "articles_live": 365000,
+  "articles_repealed_placeholders": 26565,
+  "structural_nodes_live": 160072,
+  "structural_nodes_repealed_placeholders": 4658,
+  "nodes_inside_quoted_amending_text": 1,
+  "amending_articles": 28153,
+  "subdivisions_live": 1134591,
+  "subdivisions_in_repealed_articles": 36,
+  "subdivisions_in_quoted_text": 16,
+  "tagged_references_total": 662794,
+  "checked_by_kernel": {
+    "internal": 217351,
+    "internal_whole_regelingen_links": 26,
+    "external": 363891
+  },
+  "results_law_text": {
+    "internal_dangling": 31,
+    "internal_to_repealed_placeholder": 1635,
+    "external_dangling_node": 1048,
+    "external_target_not_in_force": 30368,
+    "external_to_repealed_placeholder": 5599,
+    "external_target_not_in_build": 0
+  },
+  "results_preamble": {
+    "references": 49265,
+    "internal_dangling": 0,
+    "external_dangling_node": 320,
+    "external_target_not_in_force": 3496
+  },
+  "results_quoted_amending_text": {
+    "references": 14485,
+    "internal_dangling": 0,
+    "external_dangling_node": 154,
+    "external_target_not_in_force": 795
+  },
+  "results_editorial_notes": {
+    "references": 1153,
+    "internal_dangling": 0,
+    "external_dangling_node": 0,
+    "external_target_not_in_force": 36
+  },
+  "not_checkable_tags": {
+    "untargeted_empty_doc": 41920,
+    "untargeted_doc_onbekend": 12543,
+    "eu_celex": 22947,
+    "eu_celex_malformed": 2524,
+    "other_links": 4116
+  },
+  "regelingen_not_checked": [
+    "BWBR0015091"
+  ],
+  "lean": {
+    "data_modules": 205,
+    "check_modules": 470,
+    "theorems": 116405
+  },
+  "dangling_refs_total_law_text": 1079,
+  "refs_to_regelingen_not_in_force_law_text": 30368,
+  "textual_citations": {
+    "found": 171781,
+    "found_named": 167068,
+    "resolved": 15491,
+    "ok": 13849,
+    "unresolved": 156290,
+    "found_bare": 4713,
+    "ok_repealed_target": 314,
+    "skipped_heading_like": 4955,
+    "faults": 1328,
+    "faults_named": 401,
+    "faults_bare": 927,
+    "skipped_citation_only_cell": 12647,
+    "unresolved_bare_scheme_differs": 200,
+    "hosts_scanned": 22377,
+    "note": "Executable heuristic, not kernel-checked; never merged into the tagged totals. 'faults' are unverified candidates: see results/textual-precision.json.",
+    "precision": "3/40 to 6/40 (8% to 15%)"
+  }
+}

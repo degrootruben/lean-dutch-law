@@ -1,0 +1,10 @@
+{
+  "exit_status": 0,
+  "wall_clock_seconds": 6818,
+  "wall_clock": "1 h 53 min",
+  "peak_rss_per_process_mb": 1357,
+  "modules_built": 677,
+  "lean_num_threads": 2,
+  "machine": "4 vCPU, 16 GB RAM, Linux",
+  "lean_toolchain": "leanprover/lean4:v4.36.0"
+}
