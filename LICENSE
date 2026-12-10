@@ -1,0 +1,43 @@
+MIT License
+
+Copyright (c) 2026 Ruben de Groot
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-------------------------------------------------------------------------------
+
+Note on the law and the data (not part of the MIT licence above)
+
+The MIT licence covers the code in this repository: the Python tools in tools/,
+NlLaw/Basic.lean, the CI configuration and the documentation.
+
+It does not cover the law itself, nor the data derived from it (the generated
+modules in NlLaw/D/, NlLaw/C/, NlLaw/Index.lean and NlLaw.lean, and the files in
+results/):
+
+- Under article 11 of the Dutch Auteurswet there is no copyright on laws,
+  decrees and ordinances issued by the public authorities ("wetten, besluiten en
+  verordeningen, uitgevaardigd door de openbare macht"):
+  https://wetten.overheid.nl/BWBR0001886
+- The source data, the Basiswettenbestand (BWB), is published by KOOP / Logius
+  under CC0 1.0: https://data.overheid.nl/dataset/basis-wetten-bestand
+  The treaties (BWBV) used here are part of the same dataset.
+
+This repository is not an official version of Dutch law. For the authoritative
+text, see https://wetten.overheid.nl.
