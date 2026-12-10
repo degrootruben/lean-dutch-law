@@ -37,7 +37,8 @@ target either.
   python3 -I tools/smoke_modules.py | xargs lake build   # five key laws, about 8 minutes
   ```
 
-  CI runs the same. The full build (`sh tools/build.sh`, about 2 hours) runs nightly.
+  CI runs the same. The full build (`sh tools/build.sh`, about 2 hours) can be started by hand from the
+  Actions tab ("Full build").
 
 ## Ground rules
 

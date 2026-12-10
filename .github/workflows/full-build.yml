@@ -11,9 +11,7 @@
 name: Full build
 
 on:
-  workflow_dispatch:
-  schedule:
-    - cron: "17 2 * * *"   # nightly, 02:17 UTC
+  workflow_dispatch:   # manual only: start it from the Actions tab
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
