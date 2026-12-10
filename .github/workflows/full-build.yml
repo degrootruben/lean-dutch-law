@@ -1,0 +1,45 @@
+# Full build: elaborates every module and kernel-checks all theorems, as tools/build.sh does.
+#
+# Expected to fit a standard GitHub-hosted runner (4 vCPU, 16 GB RAM, 6 h job limit), but this
+# is untested on GitHub. Basis: a clean local full build took 1 h 53 min with
+# LEAN_NUM_THREADS=2 on a 4 vCPU / 16 GB machine, peaking at 1.36 GB per Lean process
+# (results/build.json). Output needs about 5.4 GB of disk (.lake) plus the toolchain.
+#
+# No .lake cache on purpose: the point of this job is a clean check of every module, and a
+# restored cache would let Lake skip modules whose inputs did not change. (The oleans are also
+# about 3.6 GB, a large share of a repository's 10 GB cache quota.)
+name: Full build
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 2 * * *"   # nightly, 02:17 UTC
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          use-github-cache: false
+      - name: Full lake build
+        shell: bash   # -eo pipefail: the step fails if lake fails, despite the tee
+        env:
+          LEAN_NUM_THREADS: "2"
+        run: /usr/bin/time -v lake build 2>&1 | tee build.log
+      - name: Disk and memory used
+        if: always()
+        run: |
+          du -sh .lake || true
+          df -h . || true
+          grep -E "Elapsed|Maximum resident|Exit status" build.log || true
