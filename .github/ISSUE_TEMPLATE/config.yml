@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Official text of Dutch law (wetten.overheid.nl)
+    url: https://wetten.overheid.nl
+    about: This repository is not an official version of the law. Check the official text there.
