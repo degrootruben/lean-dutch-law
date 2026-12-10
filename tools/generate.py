@@ -784,8 +784,9 @@ def write_results(parsed, checked, rows, theorems, index, shards, cshards):
 
     fields = ["host", "citeertitel", "site", "ctx", "class", "status", "reason", "text", "target", "doc", "link"]
     bad = [r for r in rows if r["status"] in ("dangling", "dangling-regelingen", "form-bad")]
-    for r in bad:
-        r["citeertitel"] = parsed[r["host"]]["meta"]["citeertitel"] or parsed[r["host"]]["meta"]["title"]
+    for r in rows:
+        meta = parsed[r["host"]]["meta"]
+        r["citeertitel"] = meta["citeertitel"] or meta["title"]
     order = {"dangling": 0, "dangling-regelingen": 1, "form-bad": 2}
     bad.sort(key=lambda r: (["law", "preamble", "quoted", "note"].index(r["ctx"]), order[r["status"]], r["host"], r["site"]))
     with gz_text(os.path.join(res, "dangling-refs.csv.gz")) as f:
