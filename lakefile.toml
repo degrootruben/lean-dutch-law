@@ -1,0 +1,6 @@
+name = "lean-dutch-law"
+version = "0.1.0"
+defaultTargets = ["NlLaw"]
+
+[[lean_lib]]
+name = "NlLaw"
