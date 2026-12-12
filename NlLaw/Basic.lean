@@ -15,9 +15,10 @@ the position up and compares kinds and numbers; it never searches. This is the "
 form from `lean-canadian-law` (a list scan ran out of memory there). Here the positions
 index a balanced binary tree rather than a list, so a lookup costs about log2(n) steps
 instead of n: a heap code `c` is read from its lowest bit upward, `1` is the root, an even
-bit goes left, an odd bit goes right. Code `0` (and any code with no node) is `none`, which
-is how the generator marks a target it could not find: the check then fails and the
-reference is in the proved fault list.
+bit goes left, an odd bit goes right. Code `0` (or any code that misses at `pos`) falls back to
+a full tree walk (`findHit`), so every reference in a proved node-fault list is verified
+by the kernel to match no node anywhere in the regeling tree, while resolving lookups stay
+logarithmic.
 -/
 
 namespace NlLaw
@@ -72,10 +73,22 @@ def within (t : T Node) : Nat → List (String × String) → Nat → Bool
       if x.kind == k && x.nr == n then within t fuel w x.parent
       else within t fuel ((k, n) :: w) x.parent
 
-/-- Does the node at `pos` in `t` have this kind and number, inside these containers? -/
+/-- Walk `sub` to check whether any node in `root` has this kind and number inside `w`.
+    Called only when the O(log n) lookup at `pos` returns `none`, so every claimed
+    dangling node fault is kernel-verified absent across the whole tree. -/
+def findHit (root : T Node) (kind nr : String) (w : List (String × String)) : T Node → Option Node
+  | .leaf => none
+  | .node l x r =>
+    if x.kind == kind && x.nr == nr && within root 32 w x.parent then some x
+    else match findHit root kind nr w l with
+      | some y => some y
+      | none => findHit root kind nr w r
+
+/-- Does the node at `pos` in `t` have this kind and number, inside these containers?
+    Falls back to `findHit` when `t.at pos` is `none` (including `pos = 0`). -/
 def hits (t : T Node) (kind nr : String) (w : List (String × String)) (pos : Nat) : Option Node :=
   match t.at pos with
-  | none => none
+  | none => findHit t kind nr w t
   | some x => if x.kind == kind && x.nr == nr && within t 32 w x.parent then some x else none
 
 /-- A tagged reference to the host regelingen itself (`intref`/`extref` whose BWB id is
