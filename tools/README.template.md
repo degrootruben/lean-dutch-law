@@ -1,5 +1,7 @@
 # lean-dutch-law
 
+[![VLRS](https://img.shields.io/endpoint?url=https%3A%2F%2Fvlrs.org%2Ffeed%2Fbadges%2Fnetherlands-dutch-law.json)](https://vlrs.org/feed/netherlands-dutch-law)
+
 Every Dutch national regeling in force on {{date}}, from the Grondwet to ministeriële
 regelingen and treaties, turned into Lean 4 data: its structure and its tagged
 cross-references. The Lean proof checker then checks every tagged cross-reference and proves,
